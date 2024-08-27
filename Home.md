@@ -67,11 +67,11 @@ CREATE TABLE t_languages_technologies(
 );
 
 CREATE TABLE t_use(
-        use_id INT GENERATED ALWAYS AS IDENTITY,
-        p_unique_internal_identifier VARCHAR(100),
-        l_t_name VARCHAR(50),
-        CONSTRAINT t_use_pkey PRIMARY KEY(use_id),
-	CONSTRAINT t_use_ukey UNIQUE(spot_name, spot_lat, spot_lng),
+        u_id INT GENERATED ALWAYS AS IDENTITY,
+        p_id INT,
+        t_l_id INT,
+        CONSTRAINT t_use_pkey PRIMARY KEY(u_id),
+	CONSTRAINT t_use_ukey UNIQUE(p_id, t_l_id),
 	CONSTRAINT t_spots_categories_fkey FOREIGN KEY(spot_category_id) REFERENCES t_categories(id_category)
 );
 
