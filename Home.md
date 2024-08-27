@@ -1,18 +1,91 @@
-Welcome to the dream-team-mgr wiki!
+# 1. Conception et modélisation de la base de données
+## Dictionnaires des données
 
 ### Entité : project
 
 | Attribute | Type | Length/ accuracy | Mandatory | Exemple |
 |---|---|---|---|---|
 | Name | Text | 200 | Yes | Super project |
-| **Unique internal identifier** | Text | 50 | Yes | PRO-123 |
+| **Unique internal identifier** | Text | 100 | Yes | PRO-123 |
 | Start Date(production release date) | Date | Year-Month-Day | Yes | 2024-08-26 | 
 | Description | Text | 1000 | Yes | amazing project |
-| List of languages and technoloogies | Text | 1000 | Yes | amazing project |
+| List of languages and technoloogies | Text | 5000 | Yes | amazing project |
 
 ### Entité : languages and technologies
 
 | Attribute | Type | Length/ accuracy | Mandatory | Exemple |
 |---|---|---|---|---|
 | **Name** | Text | 50 | Yes | Java |
+
+### Modèle Conceptuel des Données (MCD) 
+![image](https://github.com/user-attachments/assets/596841ac-700f-4de3-98a9-3da98f742359)
+
+### Modèle Logique des Données Relationnelle (MLD-R)
+![image](https://github.com/user-attachments/assets/6e980e22-ccab-432c-b5e8-f341bc021c5d)
+
+### Modèle Physique des Données (MPD)
+```sql
+CREATE TABLE t_projects(
+   p_name VARCHAR(200),
+   p_unique_internal_identifier VARCHAR(100),
+   p_start_date DATE,
+   p_description VARCHAR(5000)
+   CONSTRAINT t_projects_pkey PRIMARY KEY(p_unique_internal_identifier)
+);
+
+CREATE TABLE t_languages_technologies(
+   l_t_name VARCHAR(50),
+   CONSTRAINT t_languages_technologies_pkey PRIMARY KEY(l_t_name
+);
+
+CREATE TABLE t_use(
+   p_unique_internal_identifier VARCHAR(100),
+   l_t_name VARCHAR(50)
+);
+```
+## Implémentation de la base de données
+
+### Script DDL de la mise en place de la base de données
+```sql
+DROP TABLE IF EXISTS t_projects;
+DROP TABLE IF EXISTS t_languages_technologies;
+DROP TABLE IF EXISTS t_use;
+
+CREATE TABLE t_projects(
+        p_id INT GENERATED ALWAYS AS IDENTITY, --SERIAL
+        p_name VARCHAR(200) NOT NULL,
+        p_unique_internal_identifier VARCHAR(100) NOT NULL,
+        p_start_date DATE NOT NULL,
+        p_description VARCHAR(5000)
+        CONSTRAINT t_projects_pkey PRIMARY KEY(p_unique_internal_identifier)
+);
+
+CREATE TABLE t_languages_technologies(
+        t_l_id INT GENERATED ALWAYS AS IDENTITY, --SERIAL
+	t_l_name VARCHAR(200) NOT NULL,
+        CONSTRAINT t_languages_technologies PRIMARY KEY(t_l_id)
+);
+
+CREATE TABLE t_use(
+        use_id INT GENERATED ALWAYS AS IDENTITY,
+        p_unique_internal_identifier VARCHAR(100),
+        l_t_name VARCHAR(50),
+        CONSTRAINT t_use_pkey PRIMARY KEY(use_id),
+	CONSTRAINT t_use_ukey UNIQUE(spot_name, spot_lat, spot_lng),
+	CONSTRAINT t_spots_categories_fkey FOREIGN KEY(spot_category_id) REFERENCES t_categories(id_category)
+);
+
+```
+
+
+### Script DML d'initialisation des données
+```sql
+DELETE FROM t_projects;
+DELETE FROM t_languages_technologies;
+
+INSERT INTO t_projects(p_name, p_unique_internal_identifier, p_start_date, p_description) VALUES ('Amazing project', 'PRO-123', 2024-8-27, 'Amazing project by dream team');
+
+INSERT INTO t_languages_technologies(t_l_name) VALUES ('JAVA');
+```
+
 
