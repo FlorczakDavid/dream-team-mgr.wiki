@@ -72,7 +72,7 @@ CREATE TABLE t_use(
         t_l_id INT,
         CONSTRAINT t_use_pkey PRIMARY KEY(u_id),
 	CONSTRAINT t_use_ukey UNIQUE(p_id, t_l_id),
-	CONSTRAINT t_spots_categories_fkey FOREIGN KEY(spot_category_id) REFERENCES t_categories(id_category)
+	CONSTRAINT t_spot_categories_fkey FOREIGN KEY(spot_category_id) REFERENCES t_categories(id_category)
 );
 
 ```
