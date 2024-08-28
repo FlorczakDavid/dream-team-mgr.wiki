@@ -7,7 +7,7 @@
 |---|---|---|---|---|
 | Name | Text | 200 | Yes | Super project |
 | **Unique internal identifier** | Text | 100 | Yes | PRO-123 |
-| Start Date(production release date) | Date | Year-Month-Day | Yes | 2024-08-26 | 
+| Start Date(production release date) | Date | Year-Month-Day | Yes | 2024-08-27 | 
 | Description | Text | 5000 | No | amazing project |
 | List of languages and technoloogies | Text | 50 | Yes | amazing project |
 
@@ -87,7 +87,7 @@ CREATE TABLE t_use(
 DELETE FROM t_projects;
 DELETE FROM t_languages_technologies;
 
-INSERT INTO t_projects(project_name, project_unique_internal_identifier , project_start_date , project_description) VALUES ('Amazing project', 'PRO-123', 2024-8-27, 'Amazing project by dream team');
+INSERT INTO t_projects(project_name, project_unique_internal_identifier , project_start_date , project_description) VALUES ('Amazing project', 'PRO-123', '2024-8-27'::Date, 'Amazing project by dream team');
 
 INSERT INTO t_languages_technologies(lang_tech_name) VALUES ('JAVA');
 ```
