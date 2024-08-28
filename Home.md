@@ -8,8 +8,8 @@
 | Name | Text | 200 | Yes | Super project |
 | **Unique internal identifier** | Text | 100 | Yes | PRO-123 |
 | Start Date(production release date) | Date | Year-Month-Day | Yes | 2024-08-26 | 
-| Description | Text | 1000 | Yes | amazing project |
-| List of languages and technoloogies | Text | 5000 | Yes | amazing project |
+| Description | Text | 5000 | No | amazing project |
+| List of languages and technoloogies | Text | 50 | Yes | amazing project |
 
 ### Entité : languages and technologies
 
@@ -26,21 +26,21 @@
 ### Modèle Physique des Données (MPD)
 ```sql
 CREATE TABLE t_projects(
-   p_name VARCHAR(200),
-   p_unique_internal_identifier VARCHAR(100),
-   p_start_date DATE,
-   p_description VARCHAR(5000)
+   project_name VARCHAR(200),
+   project_unique_internal_identifier VARCHAR(100),
+   project_start_date DATE,
+   project_description VARCHAR(5000)
    CONSTRAINT t_projects_pkey PRIMARY KEY(p_unique_internal_identifier)
 );
 
 CREATE TABLE t_languages_technologies(
-   l_t_name VARCHAR(50),
-   CONSTRAINT t_languages_technologies_pkey PRIMARY KEY(l_t_name
+   lang_tech_name VARCHAR(50),
+   CONSTRAINT t_languages_technologies_pkey PRIMARY KEY(lang_tech_name
 );
 
 CREATE TABLE t_use(
-   p_unique_internal_identifier VARCHAR(100),
-   l_t_name VARCHAR(50)
+   project_unique_internal_identifier VARCHAR(100),
+   lang_tech_name VARCHAR(50)
 );
 ```
 ## Implémentation de la base de données
@@ -52,26 +52,26 @@ DROP TABLE IF EXISTS t_languages_technologies;
 DROP TABLE IF EXISTS t_use;
 
 CREATE TABLE t_projects(
-        p_id INT GENERATED ALWAYS AS IDENTITY, --SERIAL
-        p_name VARCHAR(200) NOT NULL,
-        p_unique_internal_identifier VARCHAR(100) NOT NULL,
-        p_start_date DATE NOT NULL,
-        p_description VARCHAR(5000)
-        CONSTRAINT t_projects_pkey PRIMARY KEY(p_unique_internal_identifier)
+        project_id INT GENERATED ALWAYS AS IDENTITY, --SERIAL
+        project_name VARCHAR(200) NOT NULL,
+        project_unique_internal_identifier VARCHAR(100) NOT NULL,
+        project_start_date DATE NOT NULL,
+        project_description VARCHAR(5000)
+        CONSTRAINT t_projects_pkey PRIMARY KEY(project_unique_internal_identifier)
 );
 
 CREATE TABLE t_languages_technologies(
-        t_l_id INT GENERATED ALWAYS AS IDENTITY, --SERIAL
-	t_l_name VARCHAR(200) NOT NULL,
-        CONSTRAINT t_languages_technologies PRIMARY KEY(t_l_id)
+        lang_tech_id INT GENERATED ALWAYS AS IDENTITY, --SERIAL
+	lang_tech_name VARCHAR(200) NOT NULL,
+        CONSTRAINT t_languages_technologies PRIMARY KEY(lang_tech_id)
 );
 
 CREATE TABLE t_use(
-        u_id INT GENERATED ALWAYS AS IDENTITY,
-        p_id INT,
-        t_l_id INT,
-        CONSTRAINT t_use_pkey PRIMARY KEY(u_id),
-	CONSTRAINT t_use_ukey UNIQUE(p_id, t_l_id),
+        //use_id INT GENERATED ALWAYS AS IDENTITY,
+        project_id INT,
+        lang_tech_id INT,
+        CONSTRAINT t_use_pkey PRIMARY KEY(use_id),
+	CONSTRAINT t_use_ukey UNIQUE(project_id, lang_tech_id),
 	CONSTRAINT t_spot_categories_fkey FOREIGN KEY(spot_category_id) REFERENCES t_categories(id_category)
 );
 
