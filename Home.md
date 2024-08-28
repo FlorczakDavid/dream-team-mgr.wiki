@@ -64,9 +64,9 @@ CREATE TABLE t_projects(
 
 CREATE TABLE t_languages_technologies(
     lang_tech_id INT GENERATED ALWAYS AS IDENTITY,
-   	lang_tech_name VARCHAR(50),
-   	CONSTRAINT t_languages_technologies_ukey UNIQUE(lang_tech_name),
-   	CONSTRAINT t_languages_technologies_pkey PRIMARY KEY(lang_tech_id)
+    lang_tech_name VARCHAR(50),
+    CONSTRAINT t_languages_technologies_ukey UNIQUE(lang_tech_name),    
+    CONSTRAINT t_languages_technologies_pkey PRIMARY KEY(lang_tech_id)
 );
 
 CREATE TABLE t_use(
@@ -74,9 +74,9 @@ CREATE TABLE t_use(
     project_id INT,
     lang_tech_id INT,
     --CONSTRAINT t_use_pkey PRIMARY KEY(use_id),
-	CONSTRAINT t_use_ukey UNIQUE(project_id, lang_tech_id),
-	CONSTRAINT t_use_porject_id_fkey FOREIGN KEY(project_id) REFERENCES t_projects(project_id),
-	CONSTRAINT t_use_lang_tech_id_fkey FOREIGN KEY(lang_tech_id) REFERENCES t_languages_technologies(lang_tech_id)
+    CONSTRAINT t_use_ukey UNIQUE(project_id, lang_tech_id),
+    CONSTRAINT t_use_porject_id_fkey FOREIGN KEY(project_id) REFERENCES t_projects(project_id),
+    CONSTRAINT t_use_lang_tech_id_fkey FOREIGN KEY(lang_tech_id) REFERENCES t_languages_technologies(lang_tech_id)
 );
 
 ```
@@ -87,9 +87,9 @@ CREATE TABLE t_use(
 DELETE FROM t_projects;
 DELETE FROM t_languages_technologies;
 
-INSERT INTO t_projects(p_name, p_unique_internal_identifier, p_start_date, p_description) VALUES ('Amazing project', 'PRO-123', 2024-8-27, 'Amazing project by dream team');
+INSERT INTO t_projects(project_name, project_unique_internal_identifier , project_start_date , project_description) VALUES ('Amazing project', 'PRO-123', 2024-8-27, 'Amazing project by dream team');
 
-INSERT INTO t_languages_technologies(t_l_name) VALUES ('JAVA');
+INSERT INTO t_languages_technologies(lang_tech_name) VALUES ('JAVA');
 ```
 
 
