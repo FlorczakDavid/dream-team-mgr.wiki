@@ -67,7 +67,7 @@ CREATE TABLE t_languages_technologies(
 );
 
 CREATE TABLE t_use(
-        //use_id INT GENERATED ALWAYS AS IDENTITY,
+        --use_id INT GENERATED ALWAYS AS IDENTITY,
         project_id INT,
         lang_tech_id INT,
         CONSTRAINT t_use_pkey PRIMARY KEY(use_id),
