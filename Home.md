@@ -29,13 +29,13 @@ CREATE TABLE t_projects(
    project_name VARCHAR(200),
    project_unique_internal_identifier VARCHAR(100),
    project_start_date DATE,
-   project_description VARCHAR(5000)
+   project_description VARCHAR(5000),
    CONSTRAINT t_projects_pkey PRIMARY KEY(p_unique_internal_identifier)
 );
 
 CREATE TABLE t_languages_technologies(
    lang_tech_name VARCHAR(50),
-   CONSTRAINT t_languages_technologies_pkey PRIMARY KEY(lang_tech_name
+   CONSTRAINT t_languages_technologies_pkey PRIMARY KEY(lang_tech_name)
 );
 
 CREATE TABLE t_use(
@@ -47,32 +47,36 @@ CREATE TABLE t_use(
 
 ### Script DDL de la mise en place de la base de données
 ```sql
+
 DROP TABLE IF EXISTS t_projects;
 DROP TABLE IF EXISTS t_languages_technologies;
 DROP TABLE IF EXISTS t_use;
 
 CREATE TABLE t_projects(
-        project_id INT GENERATED ALWAYS AS IDENTITY, --SERIAL
-        project_name VARCHAR(200) NOT NULL,
-        project_unique_internal_identifier VARCHAR(100) NOT NULL,
-        project_start_date DATE NOT NULL,
-        project_description VARCHAR(5000)
-        CONSTRAINT t_projects_pkey PRIMARY KEY(project_unique_internal_identifier)
+  	project_id INT GENERATED ALWAYS AS IDENTITY,
+   	project_name VARCHAR(200),
+   	project_unique_internal_identifier VARCHAR(100),
+   	project_start_date DATE,
+   	project_description VARCHAR(5000),
+   	CONSTRAINT t_projects_ukey UNIQUE(project_unique_internal_identifier),
+   	CONSTRAINT t_projects_pkey PRIMARY KEY(project_id)
 );
 
 CREATE TABLE t_languages_technologies(
-        lang_tech_id INT GENERATED ALWAYS AS IDENTITY, --SERIAL
-	lang_tech_name VARCHAR(200) NOT NULL,
-        CONSTRAINT t_languages_technologies PRIMARY KEY(lang_tech_id)
+    lang_tech_id INT GENERATED ALWAYS AS IDENTITY,
+   	lang_tech_name VARCHAR(50),
+   	CONSTRAINT t_languages_technologies_ukey UNIQUE(lang_tech_name),
+   	CONSTRAINT t_languages_technologies_pkey PRIMARY KEY(lang_tech_id)
 );
 
 CREATE TABLE t_use(
-        --use_id INT GENERATED ALWAYS AS IDENTITY,
-        project_id INT,
-        lang_tech_id INT,
-        CONSTRAINT t_use_pkey PRIMARY KEY(use_id),
+    --use_id INT GENERATED ALWAYS AS IDENTITY,
+    project_id INT,
+    lang_tech_id INT,
+    --CONSTRAINT t_use_pkey PRIMARY KEY(use_id),
 	CONSTRAINT t_use_ukey UNIQUE(project_id, lang_tech_id),
-	CONSTRAINT t_spot_categories_fkey FOREIGN KEY(spot_category_id) REFERENCES t_categories(id_category)
+	CONSTRAINT t_use_porject_id_fkey FOREIGN KEY(project_id) REFERENCES t_projects(project_id),
+	CONSTRAINT t_use_lang_tech_id_fkey FOREIGN KEY(lang_tech_id) REFERENCES t_languages_technologies(lang_tech_id)
 );
 
 ```
