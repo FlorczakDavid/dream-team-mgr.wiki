@@ -90,5 +90,9 @@ INSERT INTO t_projects(project_name, project_unique_internal_identifier , projec
 
 INSERT INTO t_languages_technologies(lang_tech_name) VALUES ('JAVA');
 ```
-
+_complete the DML like so:_    
+_Use the **UNIQUE** fonctional ids (project_unique_internal_identifier and lang_tech_name) to get the technical ids from the tables_  
+_ex: INSERT INTO t_use_  
+    _SELECT project_id FROM t_projects_  
+    _WHERE project_unique_internal_identifier (...);_
 
