@@ -9,7 +9,6 @@
 | **Unique internal identifier** | Text | 100 | Yes | PRO-123 |
 | Start Date(production release date) | Date | Year-Month-Day | Yes | 2024-08-27 | 
 | Description | Text | 5000 | No | amazing project |
-| List of languages and technoloogies | Text | 50 | Yes | amazing project |
 
 ### Entité : languages and technologies
 
