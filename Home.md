@@ -20,7 +20,8 @@
 ![image](https://github.com/user-attachments/assets/596841ac-700f-4de3-98a9-3da98f742359)
 
 ### Modèle Logique des Données Relationnelle (MLD-R)
-![image](https://github.com/user-attachments/assets/6e980e22-ccab-432c-b5e8-f341bc021c5d)
+![Screenshot 2024-09-27 at 15 49 09](https://github.com/user-attachments/assets/b1aa1fa8-c559-4df5-8ae8-3b12e4188638)
+
 
 ### Modèle Physique des Données (MPD)
 ```sql
