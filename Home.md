@@ -25,22 +25,25 @@
 
 ### Modèle Physique des Données (MPD)
 ```sql
-CREATE TABLE t_projects(
-   name VARCHAR(200),
-   unique_internal_identifier VARCHAR(100),
-   start_date DATE,
-   description VARCHAR(5000),
-   CONSTRAINT t_projects_pkey PRIMARY KEY(p_unique_internal_identifier)
-);
-
 CREATE TABLE t_languages_technologies(
    name VARCHAR(50),
-   CONSTRAINT t_languages_technologies_pkey PRIMARY KEY(name)
+   PRIMARY KEY(name)
+);
+
+CREATE TABLE t_projects(
+   unique_internal_identifier VARCHAR(50),
+   name VARCHAR(50),
+   description VARCHAR(50),
+   start_date VARCHAR(50),
+   PRIMARY KEY(unique_internal_identifier)
 );
 
 CREATE TABLE t_use(
-   project_unique_internal_identifier VARCHAR(100),
-   lang_tech_name VARCHAR(50)
+   name VARCHAR(50),
+   unique_internal_identifier VARCHAR(50),
+   PRIMARY KEY(name, unique_internal_identifier),
+   FOREIGN KEY(name) REFERENCES t_languages_technologies(name),
+   FOREIGN KEY(unique_internal_identifier) REFERENCES t_projects(unique_internal_identifier)
 );
 ```
 ## Implémentation de la base de données
@@ -73,7 +76,7 @@ CREATE TABLE t_use(
         lang_tech_id INT,
         CONSTRAINT t_use_pkey PRIMARY KEY(project_id, lang_tech_id),
 	CONSTRAINT t_use_ukey UNIQUE(project_id, lang_tech_id),
-	CONSTRAINT t_use_porject_id_fkey FOREIGN KEY(project_id) REFERENCES t_projects(id),
+	CONSTRAINT t_use_project_id_fkey FOREIGN KEY(project_id) REFERENCES t_projects(id),
 	CONSTRAINT t_use_lang_tech_id_fkey FOREIGN KEY(lang_tech_id) REFERENCES t_languages_technologies(id)
 );
 
