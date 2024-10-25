@@ -35,7 +35,7 @@ CREATE TABLE t_projects(
 
 CREATE TABLE t_languages_technologies(
    name VARCHAR(50),
-   CONSTRAINT t_languages_technologies_pkey PRIMARY KEY(lang_tech_name)
+   CONSTRAINT t_languages_technologies_pkey PRIMARY KEY(name)
 );
 
 CREATE TABLE t_use(
