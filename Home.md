@@ -31,10 +31,10 @@ CREATE TABLE t_languages_technologies(
 );
 
 CREATE TABLE t_projects(
-   unique_internal_identifier VARCHAR(50),
-   name VARCHAR(50),
-   description VARCHAR(50),
-   start_date VARCHAR(50),
+   unique_internal_identifier VARCHAR(100),
+   name VARCHAR(200) NOT NULL,
+   description VARCHAR(5000),
+   start_date DATE NOT NULL,
    PRIMARY KEY(unique_internal_identifier)
 );
 
